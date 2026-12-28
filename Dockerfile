@@ -1,5 +1,5 @@
 FROM python:3.10-slim 
 WORKDIR /app
 COPY . /app
-RUN pip install -r requirements.txt
+HEALTHCHECK CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"
 CMD ["python", "app.py"]
